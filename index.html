@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orchid — Meet Orchid, the executive assistant that never sleeps.</title>
+  <meta name="description" content="Orchid is your AI executive assistant. It keeps your inbox, calendar, and follow-ups moving, so you stay focused on the work that matters." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:title" content="Orchid — AI Executive Assistant Hero" />
+  <meta property="og:description" content="Pure crisp white classical serif hero seamlessly feather-masked into a luminous moving organic soft-focus blue and coral-orange bokeh video bloom on the right." />
+  <meta property="og:type" content="website" />
+  <link rel="preload" as="image" href="./assets/orchid-bloom-poster.jpg" fetchpriority="high" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Pure White Viewport Hero with Masked Right Luminous Organic Soft-Focus Video Bloom -->
+  <header class="orchid-hero" id="top">
+    <!-- Feathered Masked Video + Live Luminescence Layer on Right -->
+    <div class="bloom-stage" aria-hidden="true">
+      <video
+        id="bloomVideo"
+        class="bloom-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="./assets/orchid-bloom-poster.jpg"
+      >
+        <source src="./assets/orchid-bloom.mp4" type="video/mp4" />
+      </video>
+      <canvas id="bloomCanvas" class="bloom-canvas"></canvas>
+      <div class="bloom-white-feather"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="orchid-nav" aria-label="Primary Navigation">
+      <div class="nav-left">
+        <a href="#top" class="orchid-brand">
+          <svg class="orchid-mark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <g fill="currentColor">
+              <ellipse cx="12" cy="6.4" rx="2.7" ry="3.7" />
+              <ellipse cx="17.6" cy="12" rx="3.7" ry="2.7" />
+              <ellipse cx="12" cy="17.6" rx="2.7" ry="3.7" />
+              <ellipse cx="6.4" cy="12" rx="3.7" ry="2.7" />
+            </g>
+            <circle cx="12" cy="12" r="2.1" fill="#FFFFFF" />
+          </svg>
+          <span class="brand-serif" data-content="brandName">Orchid</span>
+        </a>
+
+        <ul class="orchid-links">
+          <li class="dropdown-item">
+            <button type="button" class="nav-dropdown-trigger" id="useCasesTrigger" aria-expanded="false">
+              <span data-content="nav1">Use Cases</span>
+              <span class="chevron" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="usecases-popover" id="useCasesPopover" hidden>
+              <a href="#use-cases" data-case="inbox">Inbox Triage &amp; Drafting</a>
+              <a href="#use-cases" data-case="calendar">Autonomous Scheduling</a>
+              <a href="#use-cases" data-case="followups">Deal &amp; Investor Follow-Ups</a>
+            </div>
+          </li>
+          <li><a href="#enterprise" data-content="nav2">Enterprise</a></li>
+          <li><a href="#blog" data-content="nav3">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-right-pills">
+        <button type="button" class="pill-btn pill-light" id="loginBtn" data-content="loginLabel">Login</button>
+        <button type="button" class="pill-btn pill-dark" data-open-access data-content="accessLabel">Get access</button>
+      </div>
+    </nav>
+
+    <!-- Bottom-Left Classical Serif Hero Copy on Crisp White -->
+    <div class="orchid-hero-copy">
+      <h1 class="orchid-headline">
+        <span data-content="headlineLine1">Meet Orchid, the</span>
+        <span data-content="headlineLine2">executive assistant</span>
+        <span data-content="headlineLine3">that never sleeps.</span>
+      </h1>
+
+      <p class="orchid-subcopy" data-content="subcopy">
+        Orchid is your EA. It keeps your inbox, calendar, and follow-ups moving, so you stay focused on the work that matters.
+      </p>
+
+      <div class="orchid-cta-row">
+        <button type="button" class="pill-btn pill-dark pill-lg" data-open-access data-content="primaryCta">
+          Get access
+        </button>
+        <a href="#use-cases" class="text-cta-link" data-content="secondaryCta">See use cases</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Below-the-Fold Executive Use Cases & Enterprise Security -->
+  <main class="orchid-main">
+    <section class="cases-section" id="use-cases">
+      <div class="cases-header">
+        <span class="section-kicker">EXECUTIVE WORKFLOWS</span>
+        <h2>Quietly handling hundreds of micro-decisions before your first coffee.</h2>
+      </div>
+
+      <div class="cases-tabs" role="tablist" aria-label="Executive Assistant Workflows">
+        <button type="button" class="case-tab is-active" data-tab="inbox" role="tab" aria-selected="true">Inbox Zero &amp; Briefs</button>
+        <button type="button" class="case-tab" data-tab="calendar" role="tab" aria-selected="false">Multi-Timezone Calendar</button>
+        <button type="button" class="case-tab" data-tab="followups" role="tab" aria-selected="false">Proactive Follow-Ups</button>
+      </div>
+
+      <div class="case-stage" id="caseStage">
+        <div class="case-detail">
+          <h3 id="caseTitle">Drafts replies in your exact cadence</h3>
+          <p id="caseBody">Orchid prioritizes high-signal threads from board members, customers, and candidates, preparing ready-to-send responses directly inside Gmail or Superhuman.</p>
+          <span class="case-metric" id="caseMetric">Average 11.5 hours returned per executive weekly</span>
+        </div>
+        <div class="case-preview-card" id="casePreviewCard">
+          <div class="preview-pill">06:45 AM &middot; Morning Briefing</div>
+          <p class="preview-line"><strong>3 urgent threads</strong> drafted in your voice</p>
+          <p class="preview-line"><strong>2 calendar conflicts</strong> resolved with Tokyo &amp; London</p>
+          <p class="preview-line"><strong>4 open loops</strong> nudged ahead of Q4 board prep</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="enterprise-band" id="enterprise">
+      <div>
+        <span class="section-kicker">ENTERPRISE TRUST</span>
+        <h2>SOC 2 Type II certified. Zero training on your private correspondence.</h2>
+      </div>
+      <div class="enterprise-badges" id="blog">
+        <span>Zero-Data-Retention LLM Routing</span>
+        <span>SAML SSO &amp; SCIM</span>
+        <span>Granular Delegation Controls</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Get Access / Login Modal -->
+  <div class="access-modal" id="accessModal" role="dialog" aria-modal="true" aria-labelledby="accessModalTitle" hidden>
+    <div class="access-card">
+      <button type="button" class="access-close" id="accessClose" aria-label="Close">&times;</button>
+      <span class="section-kicker" id="accessKicker">PRIVATE ONBOARDING</span>
+      <h3 id="accessModalTitle">Get early access to Orchid</h3>
+      <p>Connect Google Workspace or Microsoft 365 in 90 seconds with white-glove EA calibration.</p>
+      <form class="access-form" id="accessForm">
+        <input type="email" name="email" placeholder="Work email address" required aria-label="Work email address" />
+        <button type="submit" class="pill-btn pill-dark pill-lg">Request Invite</button>
+        <p class="access-feedback" id="accessFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

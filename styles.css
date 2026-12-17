@@ -1,0 +1,563 @@
+:root {
+  --bg-white: #ffffff;
+  --ink-primary: #0f1014;
+  --ink-secondary: #52555e;
+  --surface-soft: #f6f7fa;
+  --border-light: rgba(15, 16, 20, 0.09);
+  --accent-cobalt: #2346a8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg-white);
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   PURE WHITE HERO + MASKED LUMINOUS ORGANIC RIGHT BLOOM
+   ========================================================= */
+.orchid-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 580px;
+  background: var(--bg-white);
+  overflow: hidden;
+}
+
+.bloom-stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 74%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 14%, #000000 32%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 14%, #000000 32%);
+}
+
+.bloom-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 54% 48%;
+  display: block;
+  transform: scale(1.03);
+  filter: saturate(1.12) contrast(1.03);
+}
+
+.bloom-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: 0.65;
+}
+
+/* Multi-directional soft feather into pure white #FFFFFF on left & bottom-left */
+.bloom-white-feather {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.85) 10%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(ellipse 46% 48% at 6% 88%, #ffffff 18%, rgba(255, 255, 255, 0) 75%);
+}
+
+/* =========================================================
+   TOP NAVIGATION BAR
+   ========================================================= */
+.orchid-nav {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.orchid-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.brand-serif {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.orchid-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.orchid-links a,
+.nav-dropdown-trigger {
+  appearance: none;
+  background: none;
+  border: none;
+  color: #32353d;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.orchid-links a:hover,
+.nav-dropdown-trigger:hover {
+  color: var(--ink-primary);
+}
+
+.dropdown-item {
+  position: relative;
+}
+
+.usecases-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 210px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 16px 40px rgba(15, 16, 20, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.usecases-popover[hidden] {
+  display: none;
+}
+
+.usecases-popover a {
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+}
+
+.usecases-popover a:hover {
+  background: var(--surface-soft);
+}
+
+.nav-right-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill-btn {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pill-light {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-primary);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.pill-light:hover {
+  background: #ffffff;
+}
+
+.pill-dark {
+  background: #0e1015;
+  color: #ffffff;
+}
+
+.pill-dark:hover {
+  background: #222632;
+  transform: translateY(-1px);
+}
+
+.pill-lg {
+  padding: 9px 18px;
+  font-size: 0.74rem;
+}
+
+/* =========================================================
+   BOTTOM-LEFT CLASSICAL SERIF HERO BLOCK
+   ========================================================= */
+.orchid-hero-copy {
+  position: absolute;
+  left: 4.3vw;
+  bottom: 11.5vh;
+  z-index: 10;
+  max-width: 405px;
+  animation: orchidFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes orchidFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.orchid-headline {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 3.35vw, 3.3rem);
+  line-height: 1.05;
+  letter-spacing: -0.024em;
+  color: var(--ink-primary);
+}
+
+.orchid-headline span {
+  display: block;
+}
+
+.orchid-subcopy {
+  margin-top: 14px;
+  font-size: 0.76rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+  max-width: 325px;
+}
+
+.orchid-cta-row {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.text-cta-link {
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding-bottom: 1px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.text-cta-link:hover {
+  border-bottom-color: var(--ink-primary);
+}
+
+/* =========================================================
+   BELOW-THE-FOLD USE CASES & ENTERPRISE
+   ========================================================= */
+.orchid-main {
+  background: var(--bg-white);
+  border-top: 1px solid var(--border-light);
+}
+
+.cases-section,
+.enterprise-band {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 84px 28px;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-cobalt);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.cases-header h2,
+.enterprise-band h2 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 24ch;
+}
+
+.cases-tabs {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.case-tab {
+  appearance: none;
+  border: 1px solid var(--border-light);
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.case-tab.is-active {
+  background: var(--ink-primary);
+  color: #ffffff;
+  border-color: var(--ink-primary);
+}
+
+.case-stage {
+  margin-top: 24px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 22px;
+  padding: 36px 32px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.case-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.case-detail h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.12;
+}
+
+.case-detail p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.case-metric {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-cobalt);
+}
+
+.case-preview-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 12px 32px rgba(15, 16, 20, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preview-pill {
+  align-self: flex-start;
+  background: #eef2ff;
+  color: var(--accent-cobalt);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.preview-line {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+}
+
+.preview-line strong {
+  color: var(--ink-primary);
+}
+
+.enterprise-band {
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.enterprise-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.enterprise-badges span {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+/* Modal */
+.access-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(15, 16, 20, 0.45);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.access-modal[hidden] {
+  display: none;
+}
+
+.access-card {
+  position: relative;
+  width: min(440px, 100%);
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 32px 28px;
+  box-shadow: 0 28px 70px rgba(15, 16, 20, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.access-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--surface-soft);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.access-card h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.9rem;
+}
+
+.access-card p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.access-form {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.access-form input {
+  border: 1px solid rgba(15, 16, 20, 0.18);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 0.84rem;
+}
+
+.access-feedback {
+  font-size: 0.78rem;
+  color: var(--accent-cobalt) !important;
+  font-weight: 500;
+  min-height: 1.1em;
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE & REDUCED MOTION
+   ========================================================= */
+@media (max-width: 680px) {
+  .bloom-stage {
+    width: 100%;
+    height: 62%;
+    -webkit-mask-image: linear-gradient(180deg, #000000 45%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000000 45%, transparent 100%);
+  }
+
+  .bloom-white-feather {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.88) 78%, #ffffff 100%);
+  }
+
+  .orchid-links {
+    display: none;
+  }
+
+  .orchid-hero-copy {
+    left: 22px;
+    right: 22px;
+    bottom: 6vh;
+  }
+
+  .case-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orchid-hero-copy {
+    animation: none !important;
+  }
+
+  .bloom-canvas {
+    display: none !important;
+  }
+}
